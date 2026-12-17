@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, afterNextRender, afterRender, effect} from '@angular/core';
+
+
+const log = (...messages: string[]) => {
+  console.log(
+    `${messages[0]} %c${messages.slice(1).join(', ')}`,
+    'color: #bada55'
+  );
+};
 
 @Component({
   selector: 'app-home-page',
@@ -6,42 +14,57 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './home-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePage {
+export class HomePage implements OnInit {
 
   constructor() {
-    console.log("Home Page constructor initialized")
+    log("Home Page constructor initialized")
   }
+
+  basicEffect = effect((onCleanup) => {
+    log('Home Page', 'basicEffect');
+    onCleanup(() => {
+      log('Home Page', 'basicEffect cleanup');
+    });
+  });
   
   ngOnInit(): void {
-    console.log("Home Page ngOnInit")
+    log('Home Page', 'ngOnInit')
   }
 
   ngOnChanges(): void {
-    console.log("Home Page ngOnChanges")
+    log('Home Page', 'ngOnChanges')
   }
 
   ngDoCheck(): void {
-    console.log("Home Page ngDoCheck")
+    log('Home Page', 'ngDoCheck')
   }
   
   ngAfterContentInit(): void {
-    console.log("Home Page ngAfterContentInit")
+    log('Home Page', 'ngAfterContentInit')
   }
 
   ngAfterContentChecked(): void {
-    console.log("Home Page ngAfterContentChecked")
+    log('Home Page', 'ngAfterContentChecked')
   }
 
   ngAfterViewInit(): void {
-    console.log("Home Page ngAfterViewInit")
+    log('Home Page', 'ngAfterViewInit')
   }
 
   ngAfterViewChecked(): void {
-    console.log("Home Page ngAfterViewChecked")
+    log('Home Page', 'ngAfterViewChecked')
   }
   
   ngOnDestroy(): void {
-    console.log("Home Page ngOnDestroy")
+    log('Home Page', 'ngOnDestroy')
   }
+
+  afterNextRenderEffect = afterNextRender(() => {
+    log('Home Page', 'afterNextRender');
+  });
+
+  afterRenderEffect = afterRender(() => {
+    log('Home Page', 'afterRender');
+  });
 
 }
